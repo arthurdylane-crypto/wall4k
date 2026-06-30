@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wall4K — iPhone Wallpapers</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --card: #1c1c26;
+            --text: #f0f0ff;
+            --text-secondary: #888;
+            --accent: #7c6fff;
+            --accent2: #ff6f91;
+            --border: #2a2a3a;
+        }
+        [data-theme="light"] {
+            --bg: #f4f4f8;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --text: #111122;
+            --text-secondary: #666;
+            --accent: #6c63ff;
+            --accent2: #ff6f91;
+            --border: #e0e0ee;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            transition: background 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            backdrop-filter: blur(16px);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .header-right { display: flex; gap: 10px; align-items: center; }
+        .badge {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .theme-toggle:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        /* ── SEARCH ── */
+        .search-wrap {
+            padding: 20px 24px 8px;
+            display: flex;
+            gap: 10px;
+        }
+        .search-input {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 18px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input::placeholder { color: var(--text-secondary); }
+        .search-input:focus { border-color: var(--accent); }
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: none;
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: opacity 0.2s;
+        }
+        .search-btn:hover { opacity: 0.85; }
+
+        /* ── CATEGORIES ── */
+        .cats {
+            padding: 10px 24px 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 15px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+        .cat:hover { border-color: var(--accent); color: var(--accent); }
+        .cat.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ── STATS ── */
+        .stats {
+            padding: 0 24px 14px;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── GRID ── */
+        .grid {
+            columns: 2;
+            column-gap: 10px;
+            padding: 0 12px 16px;
+        }
+        @media(min-width:500px)  { .grid { columns: 3; } }
+        @media(min-width:768px)  { .grid { columns: 4; } }
+        @media(min-width:1024px) { .grid { columns: 5; } }
+        @media(min-width:1400px) { .grid { columns: 6; } }
+
+        .card {
+            break-inside: avoid;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: var(--card);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border);
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(124,111,255,0.2);
+        }
+        .card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 9/16;
+            object-fit: cover;
+            background: var(--card);
+        }
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.22s;
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            gap: 6px;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .btn-sm {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.15s;
+        }
+        .btn-sm:hover { background: var(--accent); border-color: var(--accent); }
+        .btn-dl { background: var(--accent); border-color: var(--accent); }
+
+        /* ── LOADER ── */
+        #loader {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+        .spinner {
+            width: 36px; height: 36px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── MODAL ── */
+        #modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px;
+        }
+        #modal.open { display: flex; }
+        #modal img {
+            max-width: min(400px, 88vw);
+            max-height: 72vh;
+            border-radius: 18px;
+            object-fit: contain;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+        }
+        .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .modal-btn {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+        .modal-btn:hover { opacity: 0.85; }
+        .modal-btn.secondary { background: rgba(255,255,255,0.12); }
+        #modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #modal-close:hover { background: rgba(255,255,255,0.2); }
+        .modal-info {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+        }
+
+        /* ── TOAST ── */
+        #toast {
+            position: fixed;
+            bottom: 24px; left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2000;
+            transition: transform 0.3s;
+            pointer-events: none;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ── EMPTY ── */
+        .empty {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-secondary);
+        }
+        .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    </style>
+</head>
+<body data-theme="dark">
+
+<header>
+    <div class="logo">Wall4K</div>
+    <div class="header-right">
+        <span class="badge">📱 iPhone Ready</span>
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Day Mode</button>
+    </div>
+</header>
+
+<div class="search-wrap">
+    <input class="search-input" id="searchInput"
+           placeholder="Search wallpapers — nature, city, space, abstract..."
+           onkeydown="if(event.key==='Enter') doSearch()">
+    <button class="search-btn" onclick="doSearch()">Search</button>
+</div>
+
+<div class="cats" id="cats">
+    <button class="cat active" onclick="setCategory('',this)">✦ All</button>
+    <button class="cat" onclick="setCategory('nature',this)">🌿 Nature</button>
+    <button class="cat" onclick="setCategory('city+night',this)">🏙️ City</button>
+    <button class="cat" onclick="setCategory('abstract',this)">🎨 Abstract</button>
+    <button class="cat" onclick="setCategory('space+galaxy',this)">🌌 Space</button>
+    <button class="cat" onclick="setCategory('ocean+waves',this)">🌊 Ocean</button>
+    <button class="cat" onclick="setCategory('mountain+landscape',this)">⛰️ Mountains</button>
+    <button class="cat" onclick="setCategory('forest',this)">🌲 Forest</button>
+    <button class="cat" onclick="setCategory('dark+moody',this)">🌑 Dark</button>
+    <button class="cat" onclick="setCategory('minimal+clean',this)">◻️ Minimal</button>
+    <button class="cat" onclick="setCategory('sunset+sky',this)">🌅 Sunset</button>
+    <button class="cat" onclick="setCategory('flower+macro',this)">🌸 Floral</button>
+</div>
+
+<div class="stats" id="stats">Loading wallpapers...</div>
+<div class="grid" id="grid"></div>
+<div id="loader"><div class="spinner"></div>Loading wallpapers...</div>
+
+<!-- Modal -->
+<div id="modal" onclick="modalBgClick(event)">
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <img id="modal-img" src="" alt="Wallpaper preview">
+    <div class="modal-actions">
+        <a id="modal-dl" class="modal-btn" href="#" download="wall4k_iphone.jpg">⬇ Download 4K</a>
+        <button class="modal-btn secondary" onclick="copyImgLink()">🔗 Copy Link</button>
+        <button class="modal-btn secondary" onclick="closeModal()">✕ Close</button>
+    </div>
+    <div class="modal-info" id="modal-info">1290 × 2796 px • iPhone 4K</div>
+</div>
+
+<div id="toast">Link copied!</div>
+
+<script src="config.js"></script>
+<script>
+    // ── STATE ──
+    let page = 1;
+    let loading = false;
+    let done = false;
+    let mode = 'picsum';   // 'picsum' | 'pexels'
+    let query = '';
+    let totalLoaded = 0;
+    let currentModalSrc = '';
+
+    const W = 1290, H = 2796, THUMB_W = 400, THUMB_H = 711;
+
+    // ── LOAD ──
+    async function loadMore() {
+        if (loading || done) return;
+        loading = true;
+        document.getElementById('loader').style.display = 'block';
+
+        try {
+            let imgs = [];
+
+            if (mode === 'picsum') {
+                const res = await fetch(`https://picsum.photos/v2/list?page=${page}&limit=24`);
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                if (!data.length) { done = true; return; }
+                imgs = data.map(d => ({
+                    thumb: `https://picsum.photos/id/${d.id}/400/711`,
+                    full:  `https://picsum.photos/id/${d.id}/${W}/${H}`,
+                    dl:    `https://picsum.photos/id/${d.id}/${W}/${H}`,
+                    author: d.author,
+                    id: d.id
+                }));
+            } else {
+                const q = encodeURIComponent(query);
+                const seenIds = new Set();
+
+                // Fetch from all 4 sources in parallel
+                const [pexelsRes, pixabayRes, tmdbRes, rawgRes] = await Promise.all([
+                    fetch(`https://api.pexels.com/v1/search?query=${q}&per_page=20&page=${page}`,
+                        { headers: { Authorization: PEXELS_KEY } }).then(r => r.ok ? r.json() : {photos:[]}),
+                    fetch(`https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${q}&image_type=photo&per_page=20&page=${page}&safesearch=true`)
+                        .then(r => r.ok ? r.json() : {hits:[]}),
+                    fetch(`https://api.themoviedb.org/3/search/person?api_key=${TMDB_KEY}&query=${q}&page=${page}`)
+                        .then(r => r.ok ? r.json() : {results:[]}),
+                    fetch(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${q}&page_size=10&page=${page}`)
+                        .then(r => r.ok ? r.json() : {results:[]})
+                ]);
+
+                const pexelImgs = (pexelsRes.photos || []).map(p => ({
+                    thumb: p.src.large, full: p.src.original, dl: p.src.original,
+                    author: p.photographer, id: 'px_' + p.id
+                }));
+                const pixabayImgs = (pixabayRes.hits || []).map(p => ({
+                    thumb: p.webformatURL, full: p.largeImageURL, dl: p.largeImageURL,
+                    author: p.user, id: 'pb_' + p.id
+                }));
+
+                // TMDB: get all photos for each matched person
+                const tmdbImgs = [];
+                for (const person of (tmdbRes.results || []).slice(0, 3)) {
+                    if (!person.profile_path) continue;
+                    const photosRes = await fetch(
+                        `https://api.themoviedb.org/3/person/${person.id}/images?api_key=${TMDB_KEY}`
+                    ).then(r => r.ok ? r.json() : {profiles:[]});
+                    (photosRes.profiles || []).slice(0, 10).forEach(img => {
+                        const base = 'https://image.tmdb.org/t/p/';
+                        tmdbImgs.push({
+                            thumb: base + 'w500' + img.file_path,
+                            full:  base + 'original' + img.file_path,
+                            dl:    base + 'original' + img.file_path,
+                            author: person.name,
+                            id: 'tmdb_' + person.id + '_' + img.file_path
+                        });
+                    });
+                }
+
+                // RAWG: game screenshots
+                const rawgImgs = [];
+                for (const game of (rawgRes.results || []).slice(0, 5)) {
+                    const screensRes = await fetch(
+                        `https://api.rawg.io/api/games/${game.id}/screenshots?key=${RAWG_KEY}`
+                    ).then(r => r.ok ? r.json() : {results:[]});
+                    (screensRes.results || []).slice(0, 6).forEach(s => {
+                        rawgImgs.push({
+                            thumb: s.image, full: s.image, dl: s.image,
+                            author: game.name, id: 'rawg_' + s.id
+                        });
+                    });
+                    if (game.background_image) {
+                        rawgImgs.push({
+                            thumb: game.background_image, full: game.background_image,
+                            dl: game.background_image, author: game.name, id: 'rawg_bg_' + game.id
+                        });
+                    }
+                }
+
+                // Smart source selection: only use a source if its top result name matches the query
+                function nameMatches(resultName, searchQuery) {
+                    const a = resultName.toLowerCase();
+                    const b = searchQuery.toLowerCase();
+                    const words = b.split(/\s+/).filter(w => w.length > 1);
+                    return words.length > 0 && words.filter(w => a.includes(w)).length >= Math.ceil(words.length * 0.6);
+                }
+
+                const tmdbMatch  = tmdbImgs.length > 0;
+                const rawgMatch  = rawgImgs.length > 0 &&
+                    (rawgRes.results || []).slice(0,3).some(g => nameMatches(g.name, query));
+
+                const sourceImgs = tmdbMatch ? tmdbImgs
+                    : rawgMatch  ? rawgImgs
+                    : [...pexelImgs, ...pixabayImgs];
+
+                sourceImgs.forEach(img => {
+                    if (!seenIds.has(img.id)) { seenIds.add(img.id); imgs.push(img); }
+                });
+
+                if (!imgs.length) { done = true; return; }
+            }
+
+            render(imgs);
+            totalLoaded += imgs.length;
+            page++;
+            document.getElementById('stats').textContent =
+                `${totalLoaded}+ wallpapers • ${W}×${H}px • iPhone 14 Pro Max ready`;
+        } catch(e) {
+            console.error('Load error:', e);
+            document.getElementById('stats').textContent = 'Could not load images. Check your internet connection.';
+        }
+
+        loading = false;
+        document.getElementById('loader').style.display = 'none';
+    }
+
+    function render(imgs) {
+        const grid = document.getElementById('grid');
+        imgs.forEach(img => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${img.thumb}" alt="4K iPhone Wallpaper" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://picsum.photos/${THUMB_W}/${THUMB_H}?random=${img.id}'">
+                <div class="card-overlay">
+                    <button class="btn-sm btn-dl" onclick="event.stopPropagation();downloadImg('${img.dl}','wall4k_${img.id}.jpg')">⬇ Save</button>
+                    <button class="btn-sm" onclick="event.stopPropagation();copyUrl('${img.dl}')">🔗</button>
+                </div>`;
+            card.addEventListener('click', () => openModal(img.full, img.dl, img.author));
+            grid.appendChild(card);
+        });
+    }
+
+    // ── MODAL ──
+    function openModal(full, dl, author) {
+        currentModalSrc = dl;
+        document.getElementById('modal-img').src = full;
+        document.getElementById('modal-dl').href = dl;
+        document.getElementById('modal-info').textContent =
+            `${W} × ${H} px • iPhone 4K${author ? ' • Photo by ' + author : ''}`;
+        document.getElementById('modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        document.getElementById('modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function modalBgClick(e) {
+        if (e.target === document.getElementById('modal')) closeModal();
+    }
+    function copyImgLink() {
+        copyUrl(currentModalSrc);
+    }
+
+    // ── CONTROLS ──
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById('themeBtn');
+        if (body.dataset.theme === 'dark') {
+            body.dataset.theme = 'light';
+            btn.textContent = '🌙 Night Mode';
+        } else {
+            body.dataset.theme = 'dark';
+            btn.textContent = '☀️ Day Mode';
+        }
+    }
+
+    function setCategory(cat, el) {
+        document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('searchInput').value = '';
+        reset(cat ? 'pexels' : 'picsum', cat);
+    }
+
+    function doSearch() {
+        const q = document.getElementById('searchInput').value.trim();
+        if (!q) return;
+        document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+        reset('pexels', q);
+    }
+
+    function reset(newMode, newQuery) {
+        mode = newMode;
+        query = newQuery;
+        page = 1;
+        done = false;
+        totalLoaded = 0;
+        document.getElementById('grid').innerHTML = '';
+        document.getElementById('stats').textContent = 'Loading wallpapers...';
+        loadMore();
+    }
+
+    async function downloadImg(url, filename) {
+        try {
+            const blob = await fetch(url).then(r => r.blob());
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        } catch(e) {
+            window.open(url, '_blank');
+        }
+    }
+
+    function copyUrl(url) {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => {
+            prompt('Copy this link:', url);
+        });
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ── INFINITE SCROLL ──
+    window.addEventListener('scroll', () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 600) {
+            loadMore();
+        }
+    });
+
+    // ── KEYBOARD ──
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // ── INIT ──
+    loadMore();
+</script>
+</body>
+</html>
